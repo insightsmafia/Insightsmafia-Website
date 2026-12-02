@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import { notFound } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -9,10 +10,10 @@ import { prisma } from '@/lib/db';
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const service = await prisma.service.findUnique({ where: { slug: params.slug } });
   if (!service) return {};
-  return {
+  return withNearfirst(`/services/${params.slug}`, {
     title: service.seoTitle || `${service.title} — Insights Mafia`,
     description: service.seoDescription || service.excerpt,
-  };
+  });
 }
 
 export default async function ServicePage({ params }: { params: { slug: string } }) {

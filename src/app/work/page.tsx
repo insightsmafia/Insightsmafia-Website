@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Reveal from '@/components/ui/Reveal';
@@ -8,10 +9,10 @@ import { getSettings } from '@/lib/settings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return {
+  return withNearfirst('/work', {
     title: settings.workTitle || 'What We Did? — Insights Mafia',
     description: settings.workDescription || 'Real shoots, campaigns and builds from the brands Insights Mafia has run film, social, design, code and paid media for.',
-  };
+  });
 }
 
 export default function WorkPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst, NearfirstJsonLd } from '@/lib/nearfirst';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
@@ -11,15 +12,16 @@ import { getSettings } from '@/lib/settings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return {
+  return withNearfirst('/', {
     title: settings.homeTitle,
     description: settings.homeDescription,
-  };
+  });
 }
 
 export default function HomePage() {
   return (
     <>
+      <NearfirstJsonLd path="/" />
       <Header />
       <Hero />
       <ClientsMarquee />

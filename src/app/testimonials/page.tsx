@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Reveal from '@/components/ui/Reveal';
@@ -8,10 +9,10 @@ import { getSettings } from '@/lib/settings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return {
+  return withNearfirst('/testimonials', {
     title: settings.testimonialsTitle || 'What Clients Say? — Insights Mafia',
     description: settings.testimonialsDescription || 'Real feedback from the brands Insights Mafia has run campaigns, shoots and builds for.',
-  };
+  });
 }
 
 export default async function TestimonialsPage() {

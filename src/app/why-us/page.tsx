@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Reveal from '@/components/ui/Reveal';
@@ -7,10 +8,10 @@ import { getSettings } from '@/lib/settings';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return {
+  return withNearfirst('/why-us', {
     title: settings.whyUsTitle || 'Why Insights Mafia — A crew that delivers',
     description: settings.whyUsDescription || 'One tight team across film, social, design, code and paid media — no hand-offs, no agencies-of-agencies.',
-  };
+  });
 }
 
 const reasons = [

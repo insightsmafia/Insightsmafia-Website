@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { getSettings } from '@/lib/settings';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy — Insights Mafia',
-  description: 'What personal information Insights Mafia collects, why, and how you can control it.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return withNearfirst('/privacy-policy', {
+    title: 'Privacy Policy — Insights Mafia',
+    description: 'What personal information Insights Mafia collects, why, and how you can control it.',
+  });
+}
 
 const sections = [
   {

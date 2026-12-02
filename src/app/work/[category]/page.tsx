@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withNearfirst } from '@/lib/nearfirst';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Header from '@/components/layout/Header';
@@ -13,10 +14,10 @@ import { normalizeVideos, normalizeImages } from '@/lib/normalizeVideos';
 export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
   const category = await prisma.projectCategory.findUnique({ where: { slug: params.category } });
   if (!category) return {};
-  return {
+  return withNearfirst(`/work/${params.category}`, {
     title: `${category.label} — Insights Mafia`,
     description: `Case studies from Insights Mafia's ${category.label.toLowerCase()} work.`,
-  };
+  });
 }
 
 export default async function WorkCategoryPage({ params }: { params: { category: string } }) {
